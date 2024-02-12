@@ -1,0 +1,18 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: canix_development
+
+test:
+  <<: *default
+  database: canix_test
+
+production:
+  <<: *default
+  database: canix_production
+  username: postgres
+  password: <%= ENV["TESTPROJECT_DATABASE_PASSWORD"] %>
