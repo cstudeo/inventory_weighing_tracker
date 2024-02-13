@@ -11,21 +11,21 @@ module CsvParser
 
   def parse_csv(file)
     csv_data = []
-    CSV.foreach(file, headers: true) do |row|
-      date = Date.parse(row['date'])
+
+    CSV.foreach(file, headers: true, header_converters: :symbol) do |row|
+      date = Date.parse(row[:date])
       @lowest_date = date if date < @lowest_date
 
-      product_id = row['product_id']
-      category = product_id[0..2]
-      original_weight = row['weight'].to_f
-      unit = row['unit'].chop
+      product_id = row[:product_id]
+      original_weight = row[:weight].to_f
+      unit = row[:unit].chop
       weight_in_kgs = Unitwise(original_weight, unit.downcase).convert_to('kilogram').to_f.round(3)
       
       csv_data << { 
         date: date,
         product_id: product_id,
         weight: original_weight,
-        category: category,
+        category: product_id[0..2],
         unit: unit,
         weight_in_kg: weight_in_kgs
       }

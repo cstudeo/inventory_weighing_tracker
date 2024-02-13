@@ -5,12 +5,13 @@ class UploadCsvsController < ApplicationController
   end
   
   def create
-    csv_files = upload_params
-    data = read_files(csv_files)
+    data = read_files(upload_params)
+      
     Product.insert_all(data)
-  
     ImportHistory.create(started_date: @lowest_date)
     render json: { status: 'success' }
+    rescue
+    render json: { status: :unprocessable_entity }
   end
   
   private
