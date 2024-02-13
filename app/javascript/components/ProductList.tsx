@@ -7,7 +7,7 @@ const ProductList: React.FC<ProductListProps> = ({ products, sums, startingDates
   const transformedArray: TransformedArray[] = Object.entries(sums).map(([key, value]) => ({
     key,
     value: Number(Number(value).toFixed(2))
-  }));
+  }))
 
   return (
     <div className='mt-5'>
@@ -28,7 +28,7 @@ const ProductList: React.FC<ProductListProps> = ({ products, sums, startingDates
             <DataTable
               title='Sum by categories'
               /* @ts-ignore */
-              columns={CategoriesColumns} 
+              columns={CategoriesColumns}
               data={transformedArray}
               pagination
               paginationPerPage={5}
@@ -50,7 +50,7 @@ const ProductList: React.FC<ProductListProps> = ({ products, sums, startingDates
         </div>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProductList;
+export default ProductList
